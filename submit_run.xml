@@ -1,0 +1,40 @@
+<job name="LambdaPolarization" simulateSubmission="false" maxFilesPerProcess="120" fileListSyntax="xrootd">
+
+
+<shell>singularity exec -e -B /direct -B /star -B /afs -B /gpfs -B /sdcc/lustre02 /cvmfs/star.sdcc.bnl.gov/containers/rhic_sl7.sif</shell>
+
+    <stdout URL="file:/star/u/tjin1/lambda_polarization/stdout.log"/>
+    <stderr URL="file:/star/u/tjin1/lambda_polarization/stderr.log"/>
+
+    <output fromScratch="*.root" toURL="file:/star/u/tjin1/lambda_polarization/output/temp/" />
+
+    <input URL="filelist:/star/u/tjin1/lambda_polarization/data/test.list" nFiles="100000" />
+
+    <command>
+        <![CDATA[
+        # Set STAR environment
+        setup 64b
+        starver SL20c
+        
+        # Link the specific file chunk for this node
+        ln -s "$FILELIST" input.list
+        # Run the analysis macro
+        root4star -b -q -l run.C
+        
+        # Rename output with JOBID to prevent overwriting in parallel runs
+        mv output.root lambda_ana_${JOBID}.root
+        ]]>
+    </command>
+
+    <SandBox>
+        <Package>
+            <File>file:./run.C</File>
+            <File>file:./.sl73_x8664_gcc485/</File>
+        </Package>
+    </SandBox>
+
+    <Generator>
+        <Location>/star/u/tjin1/lambda_polarization/gen</Location>
+    </Generator>
+
+</job>

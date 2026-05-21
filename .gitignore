@@ -1,0 +1,21 @@
+# ROOT outputs and logs
+*.root
+*.log
+
+# Generated job artifacts and analysis outputs
+gen/
+output/
+log/
+
+# STAR build products
+.sl73_x8664_gcc485/
+.al96_x8664_gcc11/
+.consign
+temp_gccflags.c
+
+# Large input file lists; keep small examples explicitly if needed
+data/*.list
+
+# Local/editor files
+.DS_Store
+__pycache__/

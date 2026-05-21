@@ -1,0 +1,1 @@
+get_file_list.pl -keys 'path,filename' -cond 'storage=local,filetype=daq_reco_picoDst,filename~st_physics,trgsetupname=production_isobar_2018, production=P20ic' -limit 0 -distinct -delim '/' > test.list
